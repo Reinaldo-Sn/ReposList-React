@@ -1,0 +1,23 @@
+import { useState } from "react";
+
+import Perfil from "./components/Perfil";
+
+import ReposList from "./components/reposList";
+
+function App() {
+  const [nomeUsuario, setNomeUsuario] = useState('')
+  
+  return(
+    <>
+      <input type="text" onBlur={evento => setNomeUsuario(evento.target.value)}/>
+      {nomeUsuario.length > 4 && (
+        <>
+          <Perfil nomeUsuario={nomeUsuario}/>
+          <ReposList nomeUsuario={nomeUsuario}/>
+        </>
+      )}
+    </>
+  )
+}
+
+export default App
